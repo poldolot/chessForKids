@@ -145,6 +145,21 @@ final class AppState extends ChangeNotifier {
     );
   }
 
+  /// Stores the two-player match in progress of the current profile;
+  /// `null` clears it.
+  Future<void> saveTwoPlayer(String? json) async {
+    final profile = _requireProfile();
+    if (profile.savedTwoPlayerJson == json) {
+      return;
+    }
+    await updateProfile(
+      profile.copyWith(
+        savedTwoPlayerJson: json,
+        clearSavedTwoPlayer: json == null,
+      ),
+    );
+  }
+
   /// Remembers that the child has heard a game's introduction.
   Future<void> markGameIntroduced(String gameId) async {
     final profile = _requireProfile();

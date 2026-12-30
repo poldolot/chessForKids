@@ -155,7 +155,7 @@ abstract class AppLocalizations {
   /// No description provided for @playSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'play against the computer'**
+  /// **'with the computer or a friend'**
   String get playSubtitle;
 
   /// No description provided for @comingSoon.
@@ -1459,6 +1459,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checkmate. The computer won this time. Try again!'**
   String get matchLost;
+
+  /// No description provided for @playChooser.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you play the computer or someone next to you?'**
+  String get playChooser;
+
+  /// No description provided for @playTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two players'**
+  String get playTwo;
+
+  /// No description provided for @playComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'With the computer'**
+  String get playComputer;
+
+  /// No description provided for @matchTwoTurnWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White\'s move'**
+  String get matchTwoTurnWhite;
+
+  /// No description provided for @matchTwoTurnBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black\'s move'**
+  String get matchTwoTurnBlack;
+
+  /// No description provided for @matchTwoWhiteWins.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate! White wins!'**
+  String get matchTwoWhiteWins;
+
+  /// No description provided for @matchTwoBlackWins.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate! Black wins!'**
+  String get matchTwoBlackWins;
+
+  /// No description provided for @matchTwoWhiteResigned.
+  ///
+  /// In en, this message translates to:
+  /// **'White gave up. Black wins!'**
+  String get matchTwoWhiteResigned;
+
+  /// No description provided for @matchTwoBlackResigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Black gave up. White wins!'**
+  String get matchTwoBlackResigned;
+
+  /// No description provided for @matchTwoResignQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who gives up?'**
+  String get matchTwoResignQuestion;
+
+  /// No description provided for @matchTwoWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get matchTwoWhite;
+
+  /// No description provided for @matchTwoBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get matchTwoBlack;
 
   /// No description provided for @matchResigned.
   ///

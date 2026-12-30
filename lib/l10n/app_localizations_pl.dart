@@ -39,7 +39,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get play => 'Partia';
 
   @override
-  String get playSubtitle => 'zagraj z komputerem';
+  String get playSubtitle => 'z komputerem lub we dwoje';
 
   @override
   String get comingSoon => 'Już wkrótce!';
@@ -760,6 +760,42 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get matchLost => 'Mat. Tym razem komputer. Spróbuj jeszcze raz!';
+
+  @override
+  String get playChooser => 'Grasz z komputerem czy z kimś obok?';
+
+  @override
+  String get playTwo => 'We dwoje';
+
+  @override
+  String get playComputer => 'Z komputerem';
+
+  @override
+  String get matchTwoTurnWhite => 'Ruch białych';
+
+  @override
+  String get matchTwoTurnBlack => 'Ruch czarnych';
+
+  @override
+  String get matchTwoWhiteWins => 'Mat! Wygrały białe!';
+
+  @override
+  String get matchTwoBlackWins => 'Mat! Wygrały czarne!';
+
+  @override
+  String get matchTwoWhiteResigned => 'Białe się poddały. Wygrywają czarne!';
+
+  @override
+  String get matchTwoBlackResigned => 'Czarne się poddały. Wygrywają białe!';
+
+  @override
+  String get matchTwoResignQuestion => 'Kto się poddaje?';
+
+  @override
+  String get matchTwoWhite => 'Białe';
+
+  @override
+  String get matchTwoBlack => 'Czarne';
 
   @override
   String get matchResigned => 'Poddana. Następnym razem się uda!';

@@ -71,6 +71,27 @@ void main() {
     expect(back.copyWith(clearSavedGame: true).savedGameJson, isNull);
   });
 
+  test('a two-player game is saved apart from the computer match', () {
+    final p = Profile(
+      id: 'p2',
+      name: 'Ola',
+      theme: TeacherTheme.robots,
+      avatarIndex: 0,
+      savedGameJson: '{"x":1}',
+      savedTwoPlayerJson: '{"moves":["e2e4"]}',
+    );
+    final back = Profile.fromJson(roundTrip(p.toJson()));
+    expect(back, p);
+    expect(back.savedTwoPlayerJson, '{"moves":["e2e4"]}');
+    final cleared = back.copyWith(clearSavedTwoPlayer: true);
+    expect(cleared.savedTwoPlayerJson, isNull);
+    expect(cleared.savedGameJson, '{"x":1}');
+    expect(
+      Profile.fromJson(roundTrip(cleared.toJson())).savedTwoPlayerJson,
+      isNull,
+    );
+  });
+
   test('app data round-trip and lastProfile lookup', () {
     const data = AppData(
       profiles: [

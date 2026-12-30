@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play => 'Play';
 
   @override
-  String get playSubtitle => 'play against the computer';
+  String get playSubtitle => 'with the computer or a friend';
 
   @override
   String get comingSoon => 'Coming soon!';
@@ -764,6 +764,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get matchLost => 'Checkmate. The computer won this time. Try again!';
+
+  @override
+  String get playChooser => 'Do you play the computer or someone next to you?';
+
+  @override
+  String get playTwo => 'Two players';
+
+  @override
+  String get playComputer => 'With the computer';
+
+  @override
+  String get matchTwoTurnWhite => 'White\'s move';
+
+  @override
+  String get matchTwoTurnBlack => 'Black\'s move';
+
+  @override
+  String get matchTwoWhiteWins => 'Checkmate! White wins!';
+
+  @override
+  String get matchTwoBlackWins => 'Checkmate! Black wins!';
+
+  @override
+  String get matchTwoWhiteResigned => 'White gave up. Black wins!';
+
+  @override
+  String get matchTwoBlackResigned => 'Black gave up. White wins!';
+
+  @override
+  String get matchTwoResignQuestion => 'Who gives up?';
+
+  @override
+  String get matchTwoWhite => 'White';
+
+  @override
+  String get matchTwoBlack => 'Black';
 
   @override
   String get matchResigned => 'You gave up. Next time!';

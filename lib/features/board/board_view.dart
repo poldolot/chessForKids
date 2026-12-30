@@ -32,12 +32,17 @@ class BoardView extends StatefulWidget {
     this.animateMove,
     this.size,
     this.shakeSquare,
+    this.rotatedPieces,
   });
 
   final Position position;
 
   /// The color whose pieces are drawn at the bottom.
   final PieceColor orientation;
+
+  /// Pieces of this color are drawn upside down, for a player sitting on
+  /// the far side of the phone.
+  final PieceColor? rotatedPieces;
   final BoardHighlights highlights;
   final ValueChanged<Square>? onSquareTap;
 
@@ -122,6 +127,12 @@ class _BoardViewState extends State<BoardView> {
         widget.shakeSquare != oldWidget.shakeSquare) {
       _shakeToken++;
     }
+    // A drag belongs to the position it started in: when the board changes
+    // under a held piece (an undo by the other child), the piece is let go.
+    if (_dragFrom != null && widget.position != oldWidget.position) {
+      _dragFrom = null;
+      _dragPosition = null;
+    }
   }
 
   @override
@@ -193,12 +204,14 @@ class _BoardViewState extends State<BoardView> {
                     }),
                     key: const Key('castle-rook'),
                   ),
-                if (_dragFrom != null && _dragPosition != null)
+                if (_dragFrom != null &&
+                    _dragPosition != null &&
+                    widget.position.pieceAt(_dragFrom!) != null)
                   Positioned(
                     left: _dragPosition!.dx - square * 0.6,
                     top: _dragPosition!.dy - square * 0.6,
                     child: IgnorePointer(
-                      child: PieceImage(
+                      child: _pieceWidget(
                         widget.position.pieceAt(_dragFrom!)!,
                         key: const Key('drag-ghost'),
                         size: square * 1.2,
@@ -246,7 +259,7 @@ class _BoardViewState extends State<BoardView> {
           height: square,
           child: Padding(
             padding: EdgeInsets.all(square * 0.06),
-            child: PieceImage(piece, key: key),
+            child: _pieceWidget(piece, key: key),
           ),
         ),
       ),
@@ -269,7 +282,7 @@ class _BoardViewState extends State<BoardView> {
           height: square,
           child: Padding(
             padding: EdgeInsets.all(square * 0.06),
-            child: PieceImage(piece, key: const Key('castle-rook')),
+            child: _pieceWidget(piece, key: const Key('castle-rook')),
           ),
         ),
       ),
@@ -347,6 +360,19 @@ class _BoardViewState extends State<BoardView> {
             ),
           ),
       ],
+    );
+  }
+
+  /// The piece picture, upside down when its color is [BoardView.rotatedPieces].
+  Widget _pieceWidget(Piece piece, {Key? key, Square? at, double? size}) {
+    final image = PieceImage(piece, key: key, size: size);
+    if (piece.color != widget.rotatedPieces) {
+      return image;
+    }
+    return RotatedBox(
+      key: at == null ? null : Key('rotated-${at.name}'),
+      quarterTurns: 2,
+      child: image,
     );
   }
 
@@ -452,7 +478,7 @@ class _BoardViewState extends State<BoardView> {
               opacity: 0.35,
               child: Padding(
                 padding: EdgeInsets.all(square * 0.06),
-                child: PieceImage(ghost),
+                child: _pieceWidget(ghost),
               ),
             ),
           if (piece != null && !hidden.contains(s))
@@ -460,7 +486,7 @@ class _BoardViewState extends State<BoardView> {
               s,
               Padding(
                 padding: EdgeInsets.all(square * 0.06),
-                child: PieceImage(piece),
+                child: _pieceWidget(piece, at: s),
               ),
             ),
           // A star is the dot's colour, so a target on a star gets a frame.

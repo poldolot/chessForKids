@@ -7,6 +7,7 @@ import 'package:chess_for_kids/features/games/game_model.dart';
 import 'package:chess_for_kids/features/games/games_screen.dart';
 import 'package:chess_for_kids/features/learn/learn_screen.dart';
 import 'package:chess_for_kids/features/match/match_screen.dart';
+import 'package:chess_for_kids/features/match/play_menu_screen.dart';
 import 'package:chess_for_kids/features/menu/main_menu_screen.dart';
 import 'package:chess_for_kids/features/parent/parent_gate_screen.dart';
 import 'package:chess_for_kids/features/profiles/profile_picker_screen.dart';
@@ -127,6 +128,9 @@ void main() {
     await seedProfile(lastId: 'keep');
     final state = await pumpApp(tester);
     await tester.tap(find.byKey(const Key('tile-play')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PlayMenuScreen), findsOneWidget);
+    await tester.tap(find.byKey(const Key('play-computer')));
     await tester.pumpAndSettle();
     expect(find.byType(MatchScreen), findsOneWidget);
     await tester.tap(find.byKey(const Key('sq-e2')));

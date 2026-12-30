@@ -6,6 +6,16 @@ All notable changes to Chess for Kids are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
+### Added
+- Two-player match: two children at one phone. The Play tile now asks
+  "with the computer or two players"; in the two-player game the black
+  pieces are drawn upside down for the child on the far side, a thin strip
+  at each edge says whose move it is, the teacher speaks only at check and
+  at the end, either side can resign, one move at a time can be taken
+  back, and an unfinished game is saved and resumed. No stars or badges.
+
 ## [0.3.2] - 2026-11-11
 
 ### Changed
@@ -147,7 +157,8 @@ First complete version for local testing (debug-signed APK).
 - GitHub Actions: analysis, tests and an APK on every push; the APK is attached
   to the release for `v*` tags.
 
-[Unreleased]: https://github.com/poldolot/chessForKids/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/poldolot/chessForKids/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/poldolot/chessForKids/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/poldolot/chessForKids/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/poldolot/chessForKids/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/poldolot/chessForKids/compare/v0.2.3...v0.3.0

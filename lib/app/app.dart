@@ -5,7 +5,7 @@ import '../core/speaker.dart';
 import '../features/games/game_model.dart';
 import '../features/games/games_screen.dart';
 import '../features/learn/learn_screen.dart';
-import '../features/match/match_screen.dart';
+import '../features/match/play_menu_screen.dart';
 import '../features/menu/main_menu_screen.dart';
 import '../features/menu/menu_tile.dart';
 import '../features/parent/parent_gate_screen.dart';
@@ -120,7 +120,7 @@ class _Home extends StatelessWidget {
 
   void _openSection(BuildContext context, MenuSection section) {
     final Widget screen = switch (section) {
-      MenuSection.play => const MatchScreen(),
+      MenuSection.play => const PlayMenuScreen(),
       MenuSection.learn => const LearnScreen(),
       MenuSection.miniGames => const GamesScreen(),
     };

@@ -12,7 +12,8 @@ Polish version: [README.pl.md](README.pl.md)
   rook, bishop, queen, king, knight), then the rules: setup, check, checkmate,
   stalemate, castling, en passant, promotion, piece values.
 - **Mini-games** – Pawn War, Rook Roads, Bishop Tracks, King Race, The Hunt.
-- **Play** – a full game against a deliberately gentle computer opponent.
+- **Play** – a full game against a deliberately gentle computer opponent, or two
+  children at one phone with the far side's pieces drawn upside down.
 - Stars, progress bars and badges; several child profiles on one device.
 - Fully offline. No accounts, no analytics, no ads, no network permission.
 

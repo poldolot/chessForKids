@@ -26,10 +26,29 @@ void main() {
       expect(matchLine(en, key), isNotEmpty, reason: key);
       expect(matchLine(pl, key), isNotEmpty, reason: key);
     }
-    expect(kMatchKeys.length, 24);
+    expect(kMatchKeys.length, 36);
   });
 
   test('unknown keys throw', () {
     expect(() => matchLine(en, 'match.nope'), throwsArgumentError);
+  });
+
+  test('two-player lines resolve in both languages', () {
+    expect(matchLine(pl, 'match.two.whiteWins'), 'Mat! Wygrały białe!');
+    expect(matchLine(pl, 'match.two.turnBlack'), 'Ruch czarnych');
+    expect(matchLine(pl, 'match.chooser'), isNotEmpty);
+    for (final key in [
+      'match.two.title',
+      'match.computer.title',
+      'match.two.turnWhite',
+      'match.two.blackWins',
+      'match.two.whiteResigned',
+      'match.two.blackResigned',
+      'match.two.resignQuestion',
+      'match.two.white',
+      'match.two.black',
+    ]) {
+      expect(matchLine(en, key), isNotEmpty, reason: key);
+    }
   });
 }

@@ -121,6 +121,7 @@ final class Profile {
     this.matchesWon = 0,
     this.unlockAllMiniGames = false,
     this.savedGameJson,
+    this.savedTwoPlayerJson,
     this.miniGameWins = 0,
     this.introducedGames = const {},
     this.matchLevel = MatchLevel.easy,
@@ -152,6 +153,7 @@ final class Profile {
       matchesWon: json['matchesWon'] as int? ?? 0,
       unlockAllMiniGames: json['unlockAllMiniGames'] as bool? ?? false,
       savedGameJson: json['savedGameJson'] as String?,
+      savedTwoPlayerJson: json['savedTwoPlayerJson'] as String?,
       matchLevel: MatchLevel.values.firstWhere(
         (l) => l.name == json['matchLevel'],
         orElse: () => MatchLevel.easy,
@@ -184,6 +186,9 @@ final class Profile {
   /// A match in progress, serialized by the match feature.
   final String? savedGameJson;
 
+  /// A two-player match in progress, saved with `TwoPlayerSession.toJson`.
+  final String? savedTwoPlayerJson;
+
   /// Strength of the computer in this child's matches (parent zone).
   final MatchLevel matchLevel;
 
@@ -208,6 +213,7 @@ final class Profile {
     'matchesWon': matchesWon,
     'unlockAllMiniGames': unlockAllMiniGames,
     'savedGameJson': savedGameJson,
+    'savedTwoPlayerJson': savedTwoPlayerJson,
     'matchLevel': matchLevel.name,
     'miniGameWins': miniGameWins,
     'introducedGames': introducedGames.toList(),
@@ -226,6 +232,8 @@ final class Profile {
     bool? unlockAllMiniGames,
     String? savedGameJson,
     bool clearSavedGame = false,
+    String? savedTwoPlayerJson,
+    bool clearSavedTwoPlayer = false,
     MatchLevel? matchLevel,
     int? miniGameWins,
     Set<String>? introducedGames,
@@ -246,6 +254,9 @@ final class Profile {
       savedGameJson: clearSavedGame
           ? null
           : (savedGameJson ?? this.savedGameJson),
+      savedTwoPlayerJson: clearSavedTwoPlayer
+          ? null
+          : (savedTwoPlayerJson ?? this.savedTwoPlayerJson),
       miniGameWins: miniGameWins ?? this.miniGameWins,
       introducedGames: introducedGames ?? this.introducedGames,
     );
@@ -266,6 +277,7 @@ final class Profile {
       other.matchesWon == matchesWon &&
       other.unlockAllMiniGames == unlockAllMiniGames &&
       other.savedGameJson == savedGameJson &&
+      other.savedTwoPlayerJson == savedTwoPlayerJson &&
       other.matchLevel == matchLevel &&
       other.miniGameWins == miniGameWins &&
       setEquals(other.introducedGames, introducedGames);
@@ -281,6 +293,7 @@ final class Profile {
     matchesWon,
     unlockAllMiniGames,
     savedGameJson,
+    savedTwoPlayerJson,
     miniGameWins,
   );
 }

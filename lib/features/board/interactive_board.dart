@@ -30,6 +30,7 @@ class InteractiveBoard extends StatefulWidget {
     this.showFilteredMoves = false,
     this.extraHighlights = const BoardHighlights(),
     this.shakeSquare,
+    this.rotatedPieces,
   });
 
   final Position position;
@@ -61,6 +62,9 @@ class InteractiveBoard extends StatefulWidget {
 
   /// See [BoardView.shakeSquare].
   final Square? shakeSquare;
+
+  /// Passed on to [BoardView.rotatedPieces].
+  final PieceColor? rotatedPieces;
 
   @override
   State<InteractiveBoard> createState() => _InteractiveBoardState();
@@ -221,6 +225,7 @@ class _InteractiveBoardState extends State<InteractiveBoard> {
       animateMove: widget.lastMove == _draggedMove ? null : widget.lastMove,
       highlights: own.merge(widget.extraHighlights),
       shakeSquare: widget.shakeSquare,
+      rotatedPieces: widget.rotatedPieces,
       onSquareTap: _onTap,
       onDragStart: _onDragStart,
       onDragEnd: _onDragEnd,

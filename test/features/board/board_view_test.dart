@@ -1,6 +1,7 @@
 import 'package:chess_for_kids/engine/engine.dart';
 import 'package:chess_for_kids/features/board/board_highlights.dart';
 import 'package:chess_for_kids/features/board/board_view.dart';
+import 'package:chess_for_kids/features/board/interactive_board.dart';
 import 'package:chess_for_kids/features/board/piece_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -276,5 +277,69 @@ void main() {
       find.descendant(of: sq('f1'), matching: find.byType(PieceImage)),
       findsOneWidget,
     );
+  });
+
+  testWidgets('pieces of the rotated color are drawn upside down', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      app.wrap(
+        Scaffold(
+          body: Center(
+            child: BoardView(
+              position: Position.initial(),
+              rotatedPieces: PieceColor.black,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('rotated-e8')), findsOneWidget);
+    expect(
+      tester
+          .widget<RotatedBox>(find.byKey(const Key('rotated-e8')))
+          .quarterTurns,
+      2,
+    );
+    expect(find.byKey(const Key('rotated-e1')), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('rotated-e8')),
+        matching: find.byType(PieceImage),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a drag survives the dragged piece vanishing underneath', (
+    tester,
+  ) async {
+    Widget boardWith(Position position) => app.wrap(
+      Scaffold(
+        body: Center(
+          child: InteractiveBoard(position: position, onMove: (_) {}),
+        ),
+      ),
+    );
+    await tester.pumpWidget(boardWith(Position.initial()));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(const Key('sq-e2'))),
+    );
+    await gesture.moveBy(const Offset(0, -60));
+    await tester.pump();
+    expect(find.byKey(const Key('drag-ghost')), findsOneWidget);
+    // The other child takes the move back twice: e2 is empty now.
+    await tester.pumpWidget(
+      boardWith(
+        Position.fromFen(
+          'rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('drag-ghost')), findsNothing);
+    await gesture.up();
+    await tester.pumpAndSettle();
   });
 }
