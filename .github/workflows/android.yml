@@ -55,11 +55,13 @@ jobs:
 
       - run: flutter pub get
 
-      - name: Restore the signing key
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      - name: Restore the signing key (skipped when the secret is absent)
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          fi
 
       - name: Build APK
         env:
