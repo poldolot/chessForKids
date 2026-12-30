@@ -6,6 +6,10 @@ All notable changes to Chess for Kids are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Every build, local or from CI, is signed with the project's own key, so a
+  new version installs over the previous one without uninstalling.
+
 ## [0.4.0] - 2026-12-30
 
 ### Added
